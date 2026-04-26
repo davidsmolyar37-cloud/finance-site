@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Финансовая грамотность у подростков</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9,#ffffff);color:#1b5e20;scroll-behavior:smooth}
+
+header{
+  height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;
+  background:url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6') center/cover fixed no-repeat;
+}
+
+h1{font-size:2.2em;color:#2e7d32}
+.line{display:block;opacity:0;transform:translateY(20px);animation:lineFade .6s forwards}
+.line:nth-child(1){animation-delay:.2s}
+.line:nth-child(2){animation-delay:.4s}
+@keyframes lineFade{to{opacity:1;transform:translateY(0)}}
+
+nav{display:flex;justify-content:center;gap:20px;padding:15px;position:sticky;top:0;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);z-index:10}
+nav a{padding:10px 20px;border-radius:30px;background:#fff;color:#2e7d32;text-decoration:none;transition:.3s}
+nav a.active{background:#81c784;color:#1b5e20}
+
+.container{max-width:1100px;margin:auto;padding:20px}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+.card{perspective:1000px;cursor:pointer;opacity:0;transform:translateY(40px);transition:.6s;min-height:160px}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:nth-child(1){transition-delay:.1s}
+.card:nth-child(2){transition-delay:.2s}
+.card:nth-child(3){transition-delay:.3s}
+.card:nth-child(4){transition-delay:.4s}
+.card:nth-child(5){transition-delay:.5s}
+
+.card-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+
+.card-front,.card-back{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;background:#fff;padding:20px;border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:center
+}
+.card-back{transform:rotateY(180deg)}
+
+section{margin-top:60px;background:#fff;padding:30px;border-radius:15px;opacity:0;transform:translateY(40px);transition:.6s;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+section.visible{opacity:1;transform:translateY(0)}
+
+footer{text-align:center;padding:20px;background:#c8e6c9;margin-top:40px}
+
+
+/* Hover tilt effect */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* Button ripple effect */
+nav a {
+  position: relative;
+  overflow: hidden;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(129,199,132,0.4);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+nav a:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* Floating animation for cards */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+.card.visible {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Section hover glow */
+section:hover {
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  transform: translateY(-3px);
+}
+
+/* Smooth fade for entire page */
+body {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>
+<span class="line">Финансовая грамотность</span>
+<span class="line">у подростков</span>
+</h1>
+</header>
+
+<nav>
+<a href="#topics">Темы</a>
+<a href="#author">Автор</a>
+</nav>
+
+<div class="container">
+
+<h2 id="topics">📚 Темы обучения</h2>
+
+<div class="card-grid">
+
+<div class="card" data-target="credits">
+<div class="card-inner">
+<div class="card-front"><h3>💰 Кредиты и займы</h3><p>Как не попасть в долги</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="cyber">
+<div class="card-inner">
+<div class="card-front"><h3>🛡️ Кибермошенничество</h3><p>Как защитить свои деньги</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="card">
+<div class="card-inner">
+<div class="card-front"><h3>💳 Банковская карта</h3><p>Как пользоваться подростку</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="tools_reasons">
+<div class="card-inner">
+<div class="card-front"><h3>🧰 Инструменты</h3><p>Зачем они нужны</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="budget">
+<div class="card-inner">
+<div class="card-front"><h3>📊 Бюджет</h3><p>Контроль денег</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="safety">
+<div class="card-inner">
+<div class="card-front"><h3>🛟 Подушка</h3><p>Финансовая защита</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="compare">
+<div class="card-inner">
+<div class="card-front"><h3>⚖️ Баланс</h3><p>Траты vs Сбережения</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+<div class="card" data-target="impulse">
+<div class="card-inner">
+<div class="card-front"><h3>🛍 Покупки</h3><p>Контроль эмоций</p></div>
+<div class="card-back"><p>Нажми ещё раз 👇</p></div>
+</div>
+</div>
+
+</div>
+
+<section id="tools_reasons">
+<h2>🧰 Финансовые инструменты и причины их незнания</h2>
+
+<p><strong>Финансовые инструменты</strong> — это способы управления деньгами: банковские карты, вклады, кредиты, инвестиции и страхование.</p>
+
+<p><strong>Зачем они нужны:</strong></p>
+<ul>
+<li><strong>Сохранение денег</strong> — вклады помогают защитить деньги от инфляции</li>
+<li><strong>Удобство</strong> — карты позволяют быстро оплачивать покупки</li>
+<li><strong>Приумножение</strong> — инвестиции помогают увеличивать капитал</li>
+<li><strong>Безопасность</strong> — деньги на счетах защищены лучше, чем наличные</li>
+</ul>
+
+<p><strong>Почему люди их не знают:</strong></p>
+<ul>
+<li>в школах редко учат финансовой грамотности</li>
+<li>сложные термины отпугивают</li>
+<li>страх потерять деньги</li>
+<li>отсутствие практики</li>
+</ul>
+
+<p><strong>Вывод:</strong> финансовые инструменты делают жизнь проще, если уметь ими пользоваться.</p>
+</section>
+
+<section id="budget">
+<h2>📊 Мой первый бюджет</h2>
+
+<p><strong>Бюджет</strong> — это план доходов и расходов. Он помогает контролировать деньги и не тратить больше, чем есть.</p>
+
+<p><strong>Как составить бюджет:</strong></p>
+<ul>
+<li>запиши все источники дохода (карманные деньги, подработка)</li>
+<li>запиши все расходы (еда, развлечения, покупки)</li>
+<li>раздели деньги на категории</li>
+</ul>
+
+<p><strong>Правило 50/30/20:</strong></p>
+<ul>
+<li>50% — обязательные расходы</li>
+<li>30% — желания</li>
+<li>20% — сбережения</li>
+</ul>
+
+<p><strong>Зачем нужен бюджет:</strong></p>
+<ul>
+<li>контроль над деньгами</li>
+<li>возможность накопить</li>
+<li>избежание лишних трат</li>
+</ul>
+
+<p><strong>Пример:</strong> из 100€ — 50€ на нужное, 30€ на желания, 20€ в копилку.</p>
+</section>
+
+<section id="safety">
+<h2>🛟 Финансовая подушка безопасности</h2>
+
+<p><strong>Финансовая подушка</strong> — это запас денег на случай неожиданных ситуаций.</p>
+
+<p><strong>Зачем она нужна:</strong></p>
+<ul>
+<li>не брать кредиты в сложной ситуации</li>
+<li>чувствовать уверенность</li>
+<li>быть готовым к проблемам</li>
+</ul>
+
+<p><strong>Сколько откладывать:</strong></p>
+<ul>
+<li>минимум — 1–3 месяца расходов</li>
+<li>идеально — 3–6 месяцев</li>
+</ul>
+
+<p><strong>Как создать:</strong></p>
+<ul>
+<li>откладывай 10–20% дохода</li>
+<li>храни отдельно</li>
+<li>не трать без причины</li>
+</ul>
+
+<p><strong>Пример:</strong> если тратишь 100€ в месяц — подушка от 100€ до 300€ минимум.</p>
+</section>
+
+<section id="compare">
+<h2>⚖️ Сбережения vs Траты</h2>
+
+<p>Важно уметь находить баланс между тратами и накоплениями.</p>
+
+<p><strong>Траты:</strong></p>
+<ul>
+<li>еда</li>
+<li>развлечения</li>
+<li>покупки</li>
+</ul>
+
+<p><strong>Сбережения:</strong></p>
+<ul>
+<li>на цели</li>
+<li>на будущее</li>
+<li>на подушку безопасности</li>
+</ul>
+
+<p><strong>Почему важен баланс:</strong></p>
+<ul>
+<li>если только тратить — деньги закончатся</li>
+<li>если только копить — нет удовольствия от жизни</li>
+</ul>
+
+<p><strong>Правильный подход:</strong></p>
+<ul>
+<li>часть тратить</li>
+<li>часть откладывать</li>
+</ul>
+
+<p><strong>Пример:</strong> из 20€ — 15€ тратишь, 5€ откладываешь.</p>
+
+<p><strong>Вывод:</strong> финансово грамотный человек умеет и тратить, и копить.</p>
+</section>
+
+<section id="impulse">
+<h2>🛍 Спонтанные покупки</h2>
+
+<p><strong>Спонтанные покупки</strong> — это покупки, которые совершаются без плана и под влиянием эмоций.</p>
+
+<p><strong>Почему это происходит:</strong></p>
+<ul>
+<li>эмоции (радость, скука, стресс)</li>
+<li>скидки и акции</li>
+<li>реклама и влияние друзей</li>
+<li>желание получить удовольствие сразу</li>
+</ul>
+
+<p><strong>Чем это опасно:</strong></p>
+<ul>
+<li>деньги быстро заканчиваются</li>
+<li>появляются ненужные вещи</li>
+<li>сложно накопить</li>
+</ul>
+
+<p><strong>Как контролировать:</strong></p>
+<ul>
+<li>спросить себя: «мне это нужно?»</li>
+<li>подождать 24 часа</li>
+<li>вести список покупок</li>
+<li>установить лимит</li>
+</ul>
+
+<p><strong>Пример:</strong> увидел вещь за 20€ — подожди день, возможно желание исчезнет.</p>
+
+<p><strong>Вывод:</strong> контроль эмоций помогает сохранить деньги.</p>
+</section>
+
+<section id="card">
+<h2>💳 Банковская карта для подростка</h2>
+
+<p><strong>Банковская карта</strong> — это удобный инструмент для хранения и использования денег без наличных.</p>
+
+<p><strong>Зачем нужна карта подростку:</strong></p>
+<ul>
+<li>безопасно хранить деньги</li>
+<li>оплачивать покупки в магазинах и онлайн</li>
+<li>учиться контролировать расходы</li>
+<li>получать переводы от родителей</li>
+</ul>
+
+<p><strong>Основные возможности:</strong></p>
+<ul>
+<li>оплата покупок (в том числе бесконтактно)</li>
+<li>переводы денег</li>
+<li>просмотр баланса в приложении</li>
+<li>история расходов</li>
+</ul>
+
+<p><strong>Правила безопасности:</strong></p>
+<ul>
+<li>никому не сообщать PIN-код</li>
+<li>не передавать карту другим людям</li>
+<li>не вводить данные карты на подозрительных сайтах</li>
+<li>подключить уведомления о списаниях</li>
+</ul>
+
+<p><strong>Ошибки, которых стоит избегать:</strong></p>
+<ul>
+<li>тратить все деньги сразу</li>
+<li>игнорировать баланс</li>
+<li>передавать данные карты друзьям</li>
+</ul>
+
+<p><strong>Пример:</strong> у тебя есть карта с 50€ — ты можешь оплачивать покупки и видеть, сколько осталось.</p>
+
+<p><strong>Вывод:</strong> банковская карта — это первый шаг к финансовой самостоятельности.</p>
+</section>
+
+<section id="cyber">
+<h2>🛡️ Кибермошенничество</h2>
+
+<p><strong>Кибермошенничество</strong> — это обман людей через интернет с целью украсть деньги или личные данные.</p>
+
+<p><strong>Самые распространённые виды:</strong></p>
+<ul>
+<li><strong>Фишинг</strong> — поддельные сайты и письма, которые копируют банки или сервисы</li>
+<li><strong>Сообщения «от банка»</strong> — мошенники пишут, что с твоим счётом проблема</li>
+<li><strong>Обман в соцсетях</strong> — просьбы занять деньги от «друзей»</li>
+<li><strong>Фейковые магазины</strong> — берут оплату и не отправляют товар</li>
+</ul>
+
+<p><strong>Как распознать мошенника:</strong></p>
+<ul>
+<li>срочность («срочно переведи деньги»)</li>
+<li>ошибки в тексте</li>
+<li>подозрительные ссылки</li>
+<li>запрос личных данных</li>
+</ul>
+
+<p><strong>Как защититься:</strong></p>
+<ul>
+<li>никому не сообщать данные карты</li>
+<li>не переходить по подозрительным ссылкам</li>
+<li>проверять сайты перед оплатой</li>
+<li>использовать сложные пароли</li>
+<li>включить двухфакторную защиту</li>
+</ul>
+
+<p><strong>Пример:</strong> тебе приходит сообщение «Ваш счёт заблокирован» — не переходи по ссылке, а зайди в официальный сайт банка.</p>
+
+<p><strong>Вывод:</strong> осторожность в интернете — главный способ сохранить деньги.</p>
+</section>
+
+<section id="credits">
+<h2>💰 Кредиты и займы</h2>
+
+<p><strong>Кредит или займ</strong> — это деньги, которые ты берёшь у банка или организации и обязан вернуть позже, обычно с процентами.</p>
+
+<p><strong>Какие бывают:</strong></p>
+<ul>
+<li><strong>Банковский кредит</strong> — более надёжный, но требует проверки</li>
+<li><strong>Микрозаймы</strong> — легко получить, но очень высокие проценты</li>
+<li><strong>Рассрочка</strong> — покупка сейчас, оплата частями</li>
+</ul>
+
+<p><strong>Что важно понимать:</strong></p>
+<ul>
+<li>деньги нужно возвращать</li>
+<li>проценты увеличивают сумму долга</li>
+<li>просрочка ведёт к штрафам</li>
+</ul>
+
+<p><strong>Опасности:</strong></p>
+<ul>
+<li>можно попасть в «долговую яму»</li>
+<li>переплата за товары</li>
+<li>стресс из-за долгов</li>
+</ul>
+
+<p><strong>Когда можно брать кредит:</strong></p>
+<ul>
+<li>если это действительно необходимо</li>
+<li>если ты уверен, что сможешь вернуть</li>
+<li>если условия понятны</li>
+</ul>
+
+<p><strong>Когда не стоит:</strong></p>
+<ul>
+<li>ради развлечений или импульсивных покупок</li>
+<li>если нет стабильного дохода</li>
+</ul>
+
+<p><strong>Пример:</strong> взять 100€ под 10% — вернуть нужно уже 110€.</p>
+
+<p><strong>Вывод:</strong> кредит — это ответственность, а не «лёгкие деньги».</p>
+</section>
+
+<section id="author">
+<h2>Автор</h2>
+<p>Смоляр Давид</p>
+</section>
+
+</div>
+
+<footer>© 2026 Финансовая грамотность</footer>
+
+<script>
+const cards=document.querySelectorAll('.card');
+const sections=document.querySelectorAll('section');
+const navLinks=document.querySelectorAll('nav a');
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add('visible')
+const id=e.target.id
+navLinks.forEach(link=>{
+link.classList.toggle('active',link.getAttribute('href')==='#'+id)
+})
+}
+})},{threshold:.4})
+
+cards.forEach(card=>{
+observer.observe(card)
+card.addEventListener('click',()=>{
+if(!card.classList.contains('flipped')){card.classList.add('flipped')}
+else{
+const el=document.getElementById(card.dataset.target)
+if(el)el.scrollIntoView({behavior:'smooth'})
+}
+})
+})
+
+sections.forEach(s=>observer.observe(s))
+</script>
+
+</body>
+</html>
